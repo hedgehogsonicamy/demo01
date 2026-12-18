@@ -1,0 +1,9 @@
+// 分割ファイルの入口
+// コンパイル: npx sass scss/style.scss assets/css/style.css --style=expanded --no-source-map
+@use "./foundation"; // 基礎設定 (変数・リセットCSS)
+@use "./globals"; // グローバルスタイル (サイト全体の共通スタイル)
+@use "./components"; // コンポーネント (再利用可能なパーツ)
+@use "./layouts"; // レイアウト (ヘッダー・フッターなど)
+@use "./pages"; // ページ (各ページのスタイル)
+@use "./utils"; // ユーティリティ (共通スタイル)
+@use "./libs"; // ライブラリ (外部ライブラリのスタイル)

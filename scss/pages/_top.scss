@@ -1,0 +1,778 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+Top
+SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC上書きをまとめる
+-----------------------------------------------------------*/
+
+/*===== hero =====*/
+.hero {
+  background: var(--color_bg_light);
+}
+
+.hero-img {
+  height: rem(440);
+
+  & img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% center;
+    width: 100%;
+  }
+}
+
+.hero-body {
+  padding: rem(28) rem(20) rem(40);
+}
+
+.hero-badge {
+  background: var(--color_accent);
+  border-radius: 2px;
+  color: var(--color_white);
+  display: inline-block;
+  font-size: rem(13);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: rem(35);
+  margin-bottom: rem(18);
+  padding: 0 rem(14);
+}
+
+.hero-ttl {
+  font-size: rem(26);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.58;
+  margin-bottom: rem(20);
+}
+
+.hero-lead {
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  line-height: 1.93;
+  margin-bottom: rem(28);
+}
+
+.hero-btns {
+  display: grid;
+  gap: rem(14);
+}
+
+@media (min-width: $pc) {
+  .hero {
+    background: var(--color_white);
+    display: flex;
+    flex-direction: row-reverse;
+    min-height: rem(630);
+  }
+
+  .hero-img {
+    flex-shrink: 0;
+    height: auto;
+    width: 52%;
+
+    & img {
+      object-position: center;
+    }
+  }
+
+  .hero-body {
+    align-self: center;
+    flex: 1;
+    // 左端はコンテンツ幅の左端より20px外（カンプ x=180）
+    padding: rem(40) rem(40) rem(40) max(#{rem(40)}, calc((100vw - #{$content_width}) / 2 - #{rem(20)}));
+  }
+
+  .hero-ttl {
+    font-size: rem(36);
+    line-height: 1.6;
+    margin-bottom: rem(22);
+  }
+
+  .hero-lead {
+    font-size: rem(14);
+    margin-bottom: rem(26);
+    max-width: rem(450);
+  }
+
+  .hero-btns {
+    gap: rem(12);
+    justify-items: start;
+
+    & a {
+      min-height: rem(59);
+      min-width: rem(228);
+    }
+  }
+}
+
+/*===== sec01 お悩み =====*/
+.sec01-list {
+  display: grid;
+  gap: rem(14);
+  margin-bottom: rem(28);
+}
+
+.sec01-item {
+  background: var(--color_bg_light);
+  border-radius: rem(8);
+  line-height: 1.8;
+  padding: rem(18) rem(20) rem(18) rem(48);
+  position: relative;
+
+  &::before {
+    color: var(--color_accent);
+    content: "\2713";
+    font-size: rem(18);
+    left: rem(20);
+    line-height: 1.5;
+    position: absolute;
+    top: rem(18);
+  }
+}
+
+.sec01-txt {
+  color: var(--color_primary);
+  line-height: 1.85;
+  text-align: center;
+}
+
+@media (min-width: $pc) {
+  .sec01-list {
+    gap: rem(20);
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: rem(28);
+  }
+
+  .sec01-item {
+    padding: rem(18) rem(20) rem(20);
+
+    &::before {
+      display: block;
+      margin-bottom: rem(10);
+      position: static;
+    }
+  }
+}
+
+/*===== sec02 選ばれる理由 =====*/
+.sec02-item {
+  border-top: 1px solid var(--color_border);
+  padding: rem(24) 0 rem(26);
+}
+
+.sec02-num {
+  color: var(--color_accent);
+  display: block;
+  font-size: rem(32);
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-bottom: rem(6);
+}
+
+.sec02-ttl {
+  color: var(--color_primary);
+  font-size: rem(17);
+  font-weight: 700;
+  margin-bottom: rem(10);
+}
+
+.sec02-txt {
+  color: var(--color_text_sub);
+}
+
+@media (min-width: $pc) {
+  .sec02-list {
+    padding-bottom: rem(24);
+  }
+
+  .sec02-item {
+    align-items: flex-start;
+    display: flex;
+    min-height: rem(140);
+    padding: rem(36) 0 rem(30);
+  }
+
+  .sec02-num {
+    flex-shrink: 0;
+    font-size: rem(40);
+    line-height: 1;
+    margin: 0;
+    width: rem(80);
+  }
+
+  .sec02-ttl {
+    font-size: rem(18);
+    margin-bottom: rem(8);
+  }
+}
+
+/*===== sec03 メニュー・料金 =====*/
+.sec03-list {
+  display: grid;
+  gap: rem(12);
+  margin-bottom: rem(20);
+}
+
+.sec03-item {
+  align-items: center;
+  background: var(--color_bg_light);
+  border: 1px solid var(--color_border);
+  border-radius: rem(8);
+  display: flex;
+  gap: rem(12);
+  justify-content: space-between;
+  min-height: rem(64);
+  padding: rem(12) rem(18);
+
+  &.is-recommend {
+    background: var(--color_highlight);
+    min-height: rem(80);
+  }
+}
+
+.sec03-name {
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.sec03-label {
+  color: var(--color_accent);
+  display: block;
+  font-size: rem(12);
+  font-weight: 400;
+}
+
+.sec03-price {
+  align-items: baseline;
+  display: flex;
+  flex-shrink: 0;
+  gap: rem(8);
+  white-space: nowrap;
+}
+
+.sec03-price-num {
+  color: var(--color_primary);
+  font-family: var(--font_heading);
+  font-size: rem(18);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.sec03-price-old {
+  color: var(--color_text_sub);
+  font-family: var(--font_heading);
+  font-size: rem(13);
+  letter-spacing: 0;
+}
+
+.sec03-note {
+  color: var(--color_text_sub);
+  font-size: rem(13);
+  line-height: 1.8;
+}
+
+@media (min-width: $pc) {
+  .sec03-list {
+    border-top: 1px solid var(--color_border);
+    gap: 0;
+    margin-bottom: rem(16);
+  }
+
+  .sec03-item {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--color_border);
+    border-radius: 0;
+    min-height: rem(65);
+    padding: rem(10) rem(14);
+
+    &.is-recommend {
+      min-height: rem(65);
+    }
+  }
+
+  .sec03-name {
+    font-weight: 400;
+  }
+
+  // PCは「カット＋カラー（初回限定プラン）」の1行表記
+  .sec03-item.is-recommend .sec03-name {
+    display: flex;
+  }
+
+  .sec03-label {
+    color: inherit;
+    font-size: inherit;
+    order: 1;
+
+    &::before { content: "（"; }
+    &::after { content: "）"; }
+  }
+
+  .sec03-note {
+    font-size: rem(13);
+  }
+}
+
+/*===== sec04 施術の流れ =====*/
+.sec04-img {
+  margin-bottom: rem(28);
+
+  & img {
+    aspect-ratio: 335 / 230;
+    border-radius: rem(8);
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.sec04-list {
+  display: grid;
+  gap: rem(24);
+}
+
+.sec04-item {
+  align-items: flex-start;
+  display: flex;
+  gap: rem(16);
+}
+
+.sec04-step {
+  align-items: center;
+  background: var(--color_primary);
+  border-radius: 50%;
+  color: var(--color_white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: rem(52);
+  justify-content: center;
+  letter-spacing: 0;
+  line-height: 1;
+  width: rem(52);
+}
+
+.sec04-step-label {
+  font-size: rem(9);
+  margin-bottom: rem(4);
+}
+
+.sec04-step-num {
+  font-size: rem(16);
+  font-weight: 700;
+}
+
+.sec04-ttl {
+  color: var(--color_primary);
+  font-family: var(--font_heading);
+  font-size: rem(16);
+  font-weight: 700;
+  margin-bottom: rem(2);
+}
+
+.sec04-txt {
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  line-height: 1.8;
+}
+
+@media (min-width: $pc) {
+  .sec04-inner {
+    align-items: flex-start;
+    display: grid;
+    gap: rem(44);
+    grid-template-columns: 44% 1fr;
+  }
+
+  .sec04-img {
+    margin: 0;
+
+    & img {
+      aspect-ratio: 458 / 420;
+    }
+  }
+
+  .sec04-list {
+    gap: rem(24);
+  }
+}
+
+/*===== sec05 スタッフ紹介 =====*/
+.sec05-list {
+  display: grid;
+  gap: rem(40);
+}
+
+.sec05-img {
+  margin-bottom: rem(18);
+
+  & img {
+    aspect-ratio: 335 / 300;
+    border-radius: rem(8);
+    object-fit: cover;
+    object-position: center 30%;
+    width: 100%;
+  }
+}
+
+.sec05-role {
+  color: var(--color_accent);
+  font-size: rem(13);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.sec05-name {
+  color: var(--color_primary);
+  font-size: rem(18);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.5;
+  margin-bottom: rem(8);
+}
+
+.sec05-txt {
+  color: var(--color_text_sub);
+  font-size: rem(14);
+  line-height: 1.85;
+}
+
+@media (min-width: $pc) {
+  .sec05-list {
+    gap: rem(28);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sec05-img {
+    margin-bottom: rem(14);
+
+    & img {
+      aspect-ratio: 328 / 320;
+    }
+  }
+}
+
+/*===== sec06 お客様の声 =====*/
+.sec06-list {
+  display: grid;
+  gap: rem(16);
+}
+
+.sec06-card {
+  background: var(--color_white);
+  border-radius: rem(8);
+  padding: rem(24) rem(22);
+}
+
+.sec06-stars {
+  color: var(--color_accent);
+  font-size: rem(15);
+  letter-spacing: .1em;
+  line-height: 1;
+  margin-bottom: rem(14);
+}
+
+.sec06-txt {
+  font-size: rem(15);
+  line-height: 1.9;
+  margin-bottom: rem(8);
+}
+
+.sec06-attr {
+  color: var(--color_text_sub);
+  font-size: rem(13);
+}
+
+@media (min-width: $pc) {
+  .contents > .sec06 {
+    padding-bottom: rem(84);
+  }
+
+  .sec06-list {
+    align-items: start;
+    gap: rem(20);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sec06-card {
+    min-height: rem(196);
+    padding: rem(28) rem(22) rem(24);
+  }
+
+  .sec06-txt {
+    font-size: rem(16);
+    line-height: 1.8;
+  }
+}
+
+/*===== sec07 よくある質問 =====*/
+.contents > .sec07 {
+  padding-top: 0;
+}
+
+.sec07-list {
+  display: grid;
+  gap: rem(12);
+}
+
+.sec07-item {
+  background: var(--color_white);
+  border-radius: rem(8);
+}
+
+.sec07-q {
+  align-items: center;
+  display: flex;
+  font-weight: 700;
+  gap: rem(8);
+  line-height: 1.6;
+  list-style: none;
+  min-height: rem(72);
+  padding: rem(14) rem(52) rem(14) rem(20);
+  position: relative;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // ＋／−アイコン
+  &::before,
+  &::after {
+    background: var(--color_accent);
+    content: "";
+    height: 1px;
+    position: absolute;
+    right: rem(20);
+    top: 50%;
+    transition: transform .5s var(--ease);
+    width: rem(16);
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+
+// 閉じるアニメーション中（.is-closing）は先に＋へ戻す
+.sec07-item[open]:not(.is-closing) .sec07-q::after {
+  transform: rotate(0);
+}
+
+.sec07-q-mark {
+  color: var(--color_primary);
+  flex-shrink: 0;
+  font-size: rem(16);
+}
+
+.sec07-a {
+  color: var(--color_text_sub);
+  line-height: 1.85;
+  padding: 0 rem(20) rem(20);
+}
+
+@media (any-hover: hover) {
+  .sec07-q:hover {
+    color: var(--color_primary);
+  }
+}
+
+@media (min-width: $pc) {
+  .contents > .sec07 {
+    padding-top: rem(56);
+  }
+}
+
+/*===== sec08 アクセス =====*/
+.sec08-img {
+  margin-bottom: rem(20);
+
+  & img {
+    aspect-ratio: 335 / 230;
+    border-radius: rem(8);
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+// 地図（イメージ）：区画ブロックと道路で構成
+.sec08-map {
+  border-radius: rem(8);
+  display: grid;
+  gap: rem(22);
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: rem(78) 1fr;
+  height: rem(180);
+  margin-bottom: rem(20);
+  overflow: hidden;
+  position: relative;
+}
+
+.sec08-map-block {
+  background: var(--color_map);
+}
+
+.sec08-map-pin {
+  background: var(--color_primary);
+  border-radius: 50%;
+  height: rem(10);
+  left: calc(30% + #{rem(10)});
+  position: absolute;
+  top: rem(70);
+  width: rem(10);
+}
+
+.sec08-map-label {
+  color: var(--color_text_sub);
+  font-size: rem(12);
+  left: calc(30% + #{rem(36)});
+  letter-spacing: 0;
+  line-height: 1.75;
+  position: absolute;
+  top: rem(54);
+
+  & [lang="en"] {
+    font-family: Arial, var(--font_base);
+  }
+}
+
+.sec08-table {
+  font-size: rem(14);
+
+  & tr {
+    border-bottom: 1px solid var(--color_border);
+  }
+
+  & th,
+  & td {
+    line-height: 1.75;
+    padding: rem(11) rem(4);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  & th {
+    color: var(--color_primary);
+    font-weight: 700;
+    white-space: nowrap;
+    width: rem(96);
+  }
+}
+
+@media (min-width: $pc) {
+  .sec08-inner {
+    align-items: start;
+    display: grid;
+    gap: rem(36);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sec08-img {
+    margin: 0;
+
+    & img {
+      aspect-ratio: 502 / 300;
+    }
+  }
+
+  .sec08-map {
+    margin-bottom: rem(20);
+  }
+}
+
+/*===== sec09 Web予約 =====*/
+.sec09 {
+  background: var(--color_bg_beige);
+}
+
+.sec09-form {
+  margin: 0 auto;
+  max-width: rem(680);
+}
+
+.sec09-field {
+  margin-bottom: rem(20);
+}
+
+.sec09-label {
+  align-items: center;
+  display: flex;
+  font-size: rem(14);
+  font-weight: 700;
+  gap: rem(8);
+  line-height: 1.5;
+  margin-bottom: rem(8);
+}
+
+.sec09-req {
+  background: var(--color_accent);
+  border-radius: 2px;
+  color: var(--color_white);
+  font-size: rem(11);
+  line-height: 1.5;
+  padding: 0 rem(7);
+}
+
+.sec09-input {
+  background: var(--color_white);
+  border: 1px solid var(--color_border);
+  border-radius: rem(6);
+  font-size: rem(15);
+  min-height: rem(44);
+  padding: rem(8) rem(14);
+  width: 100%;
+
+  &::placeholder {
+    color: var(--color_text_sub);
+    opacity: .9;
+  }
+
+  &:focus {
+    border-color: var(--color_accent);
+    outline: 2px solid var(--color_accent);
+    outline-offset: 0;
+  }
+}
+
+.sec09-select {
+  appearance: none;
+  background: var(--color_white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232b2b2b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right rem(12) center / rem(10) rem(6);
+  min-height: rem(46);
+  padding-right: rem(36);
+}
+
+.sec09-textarea {
+  display: block;
+  min-height: rem(96);
+}
+
+.sec09-note {
+  color: var(--color_text_sub);
+  font-size: rem(13);
+  line-height: 1.8;
+  margin: rem(28) 0 rem(24);
+  text-align: center;
+}
+
+.btn-submit {
+  min-height: rem(54);
+  width: 100%;
+}
+
+.sec09-result {
+  color: var(--color_primary);
+  font-size: rem(14);
+  font-weight: 700;
+  margin-top: rem(16);
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}
+
+@media (min-width: $pc) {
+  .contents > .sec09 {
+    padding-bottom: rem(88);
+  }
+}

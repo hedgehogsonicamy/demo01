@@ -1,0 +1,101 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+Base
+-----------------------------------------------------------*/
+
+body {
+  background: var(--color_base);
+  color: var(--color_text);
+  font-family: var(--font_base);
+  font-size: var(--font_size);
+  font-weight: var(--font_weight);
+  letter-spacing: var(--letter_spacing);
+  line-height: var(--line_height);
+  // カンプは約物の詰め（palt）なしで組まれているため解除
+  -webkit-font-feature-settings: normal;
+  font-feature-settings: normal;
+  padding-top: var(--header_height);
+  position: relative;
+  z-index: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font_jp);
+  letter-spacing: .05em;
+  line-height: 1.5;
+}
+
+[lang="en"] {
+  font-family: var(--font_en);
+}
+
+img {
+  height: auto;
+}
+
+a[href^="tel"] {
+  cursor: default;
+}
+
+:target {
+  scroll-margin-top: var(--header_height);
+}
+
+.container {
+  margin: 0 auto;
+  max-width: $content_width;
+  width: calc(100% - #{rem(40)});
+}
+
+.bg-light {
+  background: var(--color_bg_light);
+}
+
+/*-- セクション共通 --*/
+.contents > section {
+  padding: rem(64) 0 rem(72);
+}
+
+.sec-ttl-wrap {
+  margin-bottom: rem(36);
+  text-align: center;
+}
+
+.sec-eyebrow {
+  color: var(--color_accent);
+  font-size: rem(11);
+  letter-spacing: .3em;
+  line-height: 1.5;
+  margin-bottom: rem(8);
+}
+
+.sec-ttl {
+  color: var(--color_primary);
+  font-family: var(--font_heading);
+  font-size: rem(24);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (min-width: $pc) {
+  .container {
+    width: calc(100% - #{rem(80)});
+  }
+
+  .contents > section {
+    padding: rem(92) 0 rem(96);
+  }
+
+  .sec-ttl-wrap {
+    margin-bottom: rem(56);
+  }
+
+  .sec-eyebrow {
+    margin-bottom: rem(10);
+  }
+
+  .sec-ttl {
+    font-size: rem(32);
+  }
+}

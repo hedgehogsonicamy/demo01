@@ -1,0 +1,43 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+ボタン
+-----------------------------------------------------------*/
+
+.btn-primary,
+.btn-outline {
+  align-items: center;
+  border: 1px solid var(--color_primary);
+  border-radius: 999px;
+  display: flex;
+  font-size: rem(16);
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: .04em;
+  line-height: 1.4;
+  min-height: rem(58);
+  padding: rem(8) rem(32);
+  text-align: center;
+  transition: background-color .3s, color .3s, opacity .3s;
+}
+
+.btn-primary {
+  background: var(--color_primary);
+  color: var(--color_white);
+}
+
+.btn-outline {
+  background: var(--color_white);
+  color: var(--color_primary);
+}
+
+@media (any-hover: hover) {
+  .btn-primary:hover {
+    opacity: .85;
+  }
+
+  .btn-outline:hover {
+    background: var(--color_primary);
+    color: var(--color_white);
+  }
+}

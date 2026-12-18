@@ -1,0 +1,78 @@
+@use "../foundation/variables" as *;
+
+/*-----------------------------------------------------------
+Footer
+-----------------------------------------------------------*/
+
+.footer {
+  background: var(--color_primary);
+  color: var(--color_white);
+  padding: rem(52) 0 rem(36);
+  text-align: center;
+}
+
+.f-logo {
+  font-size: rem(20);
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.4;
+  margin-bottom: rem(24);
+}
+
+.f-links {
+  column-gap: rem(16);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: rem(13);
+  justify-content: center;
+  line-height: 1.6;
+  margin-bottom: rem(28);
+  row-gap: rem(6);
+}
+
+.f-info {
+  font-size: rem(14);
+  line-height: 1.8;
+  margin-bottom: rem(8);
+}
+
+.f-note {
+  color: var(--color_accent);
+  font-size: rem(12);
+  line-height: 1.7;
+  margin-bottom: rem(16);
+}
+
+.copyright {
+  color: var(--color_bg_beige);
+  font-family: Arial, var(--font_base);
+  line-height: 1.5;
+
+  & small {
+    font-size: rem(12);
+  }
+}
+
+@media (any-hover: hover) {
+  .f-links a {
+    transition: opacity .3s;
+
+    &:hover {
+      opacity: .7;
+    }
+  }
+}
+
+@media (min-width: $pc) {
+  .footer {
+    padding: rem(48) 0 rem(32);
+  }
+
+  .f-logo {
+    margin-bottom: rem(20);
+  }
+
+  .f-info {
+    font-size: rem(16);
+  }
+}

@@ -1,0 +1,78 @@
+@use "sass:math";
+
+// ====================================================
+// 【rem関数】
+// ====================================================
+// 使い方：rem(16) → 1rem, rem(14) → 0.875rem
+
+$baseFontSize: 16;
+@function rem($pixels) {
+  @return math.div($pixels, $baseFontSize) * 1rem;
+}
+
+// ====================================================
+// ブレイクポイント
+// ====================================================
+// SP基準で組み、$pc 以上でPCレイアウトに切り替える。
+// グローバルナビの横並びは項目数が多いため $tab 以上で表示。
+// $sp は utils（.sp-only 等）用の max-width 値。
+
+$pc: 768px;
+$tab: 1024px;
+$sp: 767px;
+
+// コンテンツ幅（カンプPC：1440px中 1040px）
+$content_width: 1040px;
+
+/* ====================================================
+【色設定】カンプ（.fig）のピクセル値から採色
+==================================================== */
+:root {
+  --color_base: #fff;
+  --color_text: #2b2b2b;
+  --color_text_sub: #6b6259;
+  --color_primary: #7a5c3e;
+  --color_accent: #c4a484;
+  --color_bg_light: #faf7f2;
+  --color_bg_beige: #f3ecdf;
+  --color_highlight: #f3e9d7;
+  --color_map: #efe7d8;
+  --color_border: #e5dac6;
+  --color_white: #fff;
+}
+
+/* ====================================================
+【アニメーション】
+==================================================== */
+:root {
+  --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* ====================================================
+【サイト全体の設定】
+==================================================== */
+// 和文：Noto Sans JP（ゴシック）／欧文・数字：Times系セリフ
+// 見出しは欧文セリフ→和文ゴシックの順で指定し、混植させる。
+
+:root {
+  --font_base:
+  "Noto Sans JP",
+  "Hiragino Kaku Gothic ProN",
+  "Hiragino Sans",
+  Meiryo,
+  sans-serif;
+  --font_jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font_en: "Times New Roman", Times, serif;
+  --font_heading: "Times New Roman", Times, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, serif;
+  --font_weight: 400;
+  --font_size: #{rem(15)};
+  --line_height: 1.9;
+  --letter_spacing: .04em;
+  --header_height: #{rem(56)};
+}
+
+@media (min-width: $pc) {
+  :root {
+    --header_height: #{rem(72)};
+  }
+}
