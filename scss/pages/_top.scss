@@ -734,6 +734,41 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   }
 }
 
+// 入力エラー（JSで aria-invalid と文言をセット）
+.sec09-input[aria-invalid="true"] {
+  border-color: var(--color_error);
+}
+
+.sec09-error {
+  color: var(--color_error);
+  font-size: rem(13);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: rem(6);
+  padding-left: 1.3em;
+  position: relative;
+
+  &::before {
+    content: "!";
+    align-items: center;
+    background: var(--color_error);
+    border-radius: 50%;
+    color: var(--color_white);
+    display: flex;
+    font-size: rem(10);
+    height: 1.1em;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: .25em;
+    width: 1.1em;
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
 .sec09-select {
   appearance: none;
   background: var(--color_white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232b2b2b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right rem(12) center / rem(10) rem(6);

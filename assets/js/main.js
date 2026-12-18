@@ -43,15 +43,23 @@
   });
 
   // よくある質問：開閉をゆっくりアニメーションさせる
-  // （JSが動かない環境や「視差効果を減らす」設定では標準の即時開閉のまま）
+  // （「視差効果を減らす」設定ではアニメーションせず即時に開閉。
+  //   JSが動かない環境ではブラウザ標準の開閉＋ name="faq" で同時1件）
   var FAQ_DURATION = 500; // ms
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  document.querySelectorAll('.sec07-item').forEach(function (item) {
+  // 同時に開くのは1件だけ（他を開いたら、開いていたものはアニメーションで閉じる）
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.sec07-item'));
+
+  faqItems.forEach(function (item) {
     var summary = item.querySelector('.sec07-q');
     var answer = item.querySelector('.sec07-a');
     var anim = null;
     if (!summary || !answer || !answer.animate) return;
+
+    // HTML の name="faq"（JSなしでも同時1件にするための指定）は、
+    // ブラウザが他の項目を即座に閉じてしまいアニメーションと衝突するため外し、JSで制御する
+    item.removeAttribute('name');
 
     function run(from, to, onDone) {
       if (anim) anim.cancel();
@@ -72,26 +80,43 @@
       };
     }
 
-    summary.addEventListener('click', function (e) {
-      if (reduceMotion.matches) return;
-      e.preventDefault();
-      var current = answer.getBoundingClientRect().height;
+    function isOpen() {
+      return item.open && !item.classList.contains('is-closing');
+    }
 
-      if (item.open && !item.classList.contains('is-closing')) {
-        // 閉じる
-        item.classList.add('is-closing');
-        run(current, 0, function () {
-          item.open = false;
-          item.classList.remove('is-closing');
-        });
-      } else {
-        // 開く（閉じている途中で押された場合はその高さから開き直す）
-        var wasClosing = item.classList.contains('is-closing');
-        item.classList.remove('is-closing');
-        item.open = true;
-        var target = answer.scrollHeight;
-        run(wasClosing ? current : 0, target);
+    function close() {
+      if (!isOpen()) return;
+      if (reduceMotion.matches) {
+        item.open = false;
+        return;
       }
+      item.classList.add('is-closing');
+      run(answer.getBoundingClientRect().height, 0, function () {
+        item.open = false;
+        item.classList.remove('is-closing');
+      });
+    }
+
+    function open() {
+      // 開いている他の項目を閉じる
+      faqItems.forEach(function (other) {
+        if (other !== item && other.faqClose) other.faqClose();
+      });
+      // 閉じている途中で押された場合は、その高さから開き直す
+      var wasClosing = item.classList.contains('is-closing');
+      var current = answer.getBoundingClientRect().height;
+      item.classList.remove('is-closing');
+      item.open = true;
+      if (reduceMotion.matches) return;
+      run(wasClosing ? current : 0, answer.scrollHeight);
+    }
+
+    item.faqClose = close;
+
+    summary.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (isOpen()) close();
+      else open();
     });
   });
 
@@ -99,12 +124,52 @@
   var form = document.querySelector('.sec09-form');
   if (form) {
     var result = form.querySelector('.sec09-result');
+    var fields = form.querySelectorAll('.sec09-input[required]');
+
+    // 項目ごとのエラー文言
+    function errorText(el) {
+      var v = el.validity;
+      if (v.valid) return '';
+      var name = el.closest('.sec09-field').querySelector('.sec09-label').firstChild.textContent.trim();
+      if (v.valueMissing) return el.tagName === 'SELECT' ? name + 'を選択してください。' : name + 'を入力してください。';
+      if (v.typeMismatch && el.type === 'email') return 'メールアドレスの形式（例：example@mail.com）で入力してください。';
+      return name + 'の入力内容をご確認ください。';
+    }
+
+    // 1項目を検査し、エラー欄と aria-invalid を更新
+    function check(el) {
+      var msg = errorText(el);
+      var box = document.getElementById(el.getAttribute('aria-describedby'));
+      if (box) box.textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+      return !msg;
+    }
+
+    fields.forEach(function (el) {
+      // エラー表示中の項目は、入力しなおしたらその場で再検査
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') check(el);
+      });
+      el.addEventListener('change', function () {
+        if (el.getAttribute('aria-invalid') === 'true') check(el);
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        var invalid = form.querySelector(':invalid');
-        result.textContent = '必須項目をご入力ください。';
-        if (invalid) invalid.focus();
+      result.textContent = '';
+      var first = null;
+      fields.forEach(function (el) {
+        if (!check(el) && !first) first = el;
+      });
+      if (first) {
+        // 最初のエラー項目を、ラベル・入力欄・エラー文が見える位置（画面中央）へ
+        first.closest('.sec09-field').scrollIntoView({
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        first.focus({ preventScroll: true });
         return;
       }
       result.textContent = 'デモのため送信は行われません。ご確認ありがとうございました。';

@@ -13,6 +13,7 @@
   --color_highlight: #f3e9d7;
   --color_map: #efe7d8;
   --color_border: #e5dac6;
+  --color_error: #b0413e;
   --color_white: #fff;
 }
 
@@ -1221,6 +1222,38 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   border-color: var(--color_accent);
   outline: 2px solid var(--color_accent);
   outline-offset: 0;
+}
+
+.sec09-input[aria-invalid=true] {
+  border-color: var(--color_error);
+}
+
+.sec09-error {
+  color: var(--color_error);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 0.375rem;
+  padding-left: 1.3em;
+  position: relative;
+}
+.sec09-error::before {
+  content: "!";
+  align-items: center;
+  background: var(--color_error);
+  border-radius: 50%;
+  color: var(--color_white);
+  display: flex;
+  font-size: 0.625rem;
+  height: 1.1em;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  top: 0.25em;
+  width: 1.1em;
+}
+.sec09-error:empty {
+  display: none;
 }
 
 .sec09-select {

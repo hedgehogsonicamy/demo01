@@ -8,9 +8,10 @@
   <meta name="robots" content="noindex">
 
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hedgehogsonicamy.github.io/demo01/">
   <meta property="og:title" content="Hair Salon Lino｜30代からの髪の悩みに向き合うヘアサロン（自主制作デモ）">
   <meta property="og:description" content="30代からの髪の悩みに、カウンセリングから丁寧に向き合うヘアサロンです。※自主制作デモ（架空の店舗）です。">
-  <meta property="og:image" content="assets/img/hero.jpg">
+  <meta property="og:image" content="https://hedgehogsonicamy.github.io/demo01/assets/img/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -264,24 +265,24 @@
             <h2 class="sec-ttl" id="faq-ttl">よくある質問</h2>
           </hgroup>
           <div class="sec07-list">
-            <details class="sec07-item" open>
+            <details class="sec07-item" name="faq" open>
               <summary class="sec07-q"><span class="sec07-q-mark" lang="en">Q.</span>初めてでも予約できますか</summary>
               <p class="sec07-a">はい。初回限定プランは初めてご来店の方専用です。</p>
             </details>
             <!-- TODO: 以下4問の回答はカンプに記載がないため仮の文案。確定稿に差し替える -->
-            <details class="sec07-item">
+            <details class="sec07-item" name="faq">
               <summary class="sec07-q"><span class="sec07-q-mark" lang="en">Q.</span>所要時間はどれくらいですか</summary>
               <p class="sec07-a">メニューにより異なります。カット＋カラーの場合は、カウンセリングを含めて約2時間が目安です。</p>
             </details>
-            <details class="sec07-item">
+            <details class="sec07-item" name="faq">
               <summary class="sec07-q"><span class="sec07-q-mark" lang="en">Q.</span>当日予約はできますか</summary>
               <p class="sec07-a">空きがあればお受けできます。Web予約フォームまたはお電話でお問い合わせください。</p>
             </details>
-            <details class="sec07-item">
+            <details class="sec07-item" name="faq">
               <summary class="sec07-q"><span class="sec07-q-mark" lang="en">Q.</span>駐車場はありますか</summary>
               <p class="sec07-a">専用駐車場はございません。お近くのコインパーキングをご利用ください。</p>
             </details>
-            <details class="sec07-item">
+            <details class="sec07-item" name="faq">
               <summary class="sec07-q"><span class="sec07-q-mark" lang="en">Q.</span>支払い方法を教えてください</summary>
               <p class="sec07-a">現金のほか、各種クレジットカード・電子マネーをご利用いただけます。</p>
             </details>
@@ -348,19 +349,22 @@
           <form class="sec09-form" action="#" method="post" novalidate>
             <div class="sec09-field">
               <label class="sec09-label" for="f-name">お名前<span class="sec09-req">必須</span></label>
-              <input class="sec09-input" type="text" id="f-name" name="name" placeholder="例）山田 花子" autocomplete="name" required>
+              <input class="sec09-input" type="text" id="f-name" name="name" placeholder="例）山田 花子" autocomplete="name" aria-describedby="f-name-error" required>
+              <p class="sec09-error" id="f-name-error"></p>
             </div>
             <div class="sec09-field">
               <label class="sec09-label" for="f-tel">電話番号<span class="sec09-req">必須</span></label>
-              <input class="sec09-input" type="tel" id="f-tel" name="tel" placeholder="例）090-0000-0000" autocomplete="tel" required>
+              <input class="sec09-input" type="tel" id="f-tel" name="tel" placeholder="例）090-0000-0000" autocomplete="tel" aria-describedby="f-tel-error" required>
+              <p class="sec09-error" id="f-tel-error"></p>
             </div>
             <div class="sec09-field">
               <label class="sec09-label" for="f-email">メールアドレス<span class="sec09-req">必須</span></label>
-              <input class="sec09-input" type="email" id="f-email" name="email" placeholder="例）example@mail.com" autocomplete="email" required>
+              <input class="sec09-input" type="email" id="f-email" name="email" placeholder="例）example@mail.com" autocomplete="email" aria-describedby="f-email-error" required>
+              <p class="sec09-error" id="f-email-error"></p>
             </div>
             <div class="sec09-field">
               <label class="sec09-label" for="f-menu">希望メニュー<span class="sec09-req">必須</span></label>
-              <select class="sec09-input sec09-select" id="f-menu" name="menu" required>
+              <select class="sec09-input sec09-select" id="f-menu" name="menu" aria-describedby="f-menu-error" required>
                 <option value="初回限定 カット＋カラー 9,900円" selected>初回限定 カット＋カラー 9,900円</option>
                 <option value="カット 6,600円">カット 6,600円</option>
                 <option value="カラー（リタッチ） 6,600円〜">カラー（リタッチ） 6,600円〜</option>
@@ -369,10 +373,12 @@
                 <option value="トリートメント 3,300円〜">トリートメント 3,300円〜</option>
                 <option value="ヘッドスパ（30分） 3,850円">ヘッドスパ（30分） 3,850円</option>
               </select>
+              <p class="sec09-error" id="f-menu-error"></p>
             </div>
             <div class="sec09-field">
               <label class="sec09-label" for="f-date">希望日時<span class="sec09-req">必須</span></label>
-              <input class="sec09-input" type="text" id="f-date" name="date" placeholder="例）○月○日 10:00" required>
+              <input class="sec09-input" type="text" id="f-date" name="date" placeholder="例）○月○日 10:00" aria-describedby="f-date-error" required>
+              <p class="sec09-error" id="f-date-error"></p>
             </div>
             <div class="sec09-field">
               <label class="sec09-label" for="f-note">備考</label>
