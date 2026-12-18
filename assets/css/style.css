@@ -841,7 +841,7 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
 }
 /*===== sec04 施術の流れ =====*/
 .sec04-img {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 .sec04-img img {
   aspect-ratio: 335 / 230;
@@ -852,13 +852,16 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
 
 .sec04-list {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
 .sec04-item {
-  align-items: flex-start;
+  align-items: center;
+  background: var(--color_white);
+  border-radius: 0.5rem;
   display: flex;
   gap: 1rem;
+  padding: 1rem 1.125rem;
 }
 
 .sec04-step {
@@ -869,20 +872,21 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  height: 3.25rem;
+  height: 3.375rem;
   justify-content: center;
   letter-spacing: 0;
   line-height: 1;
-  width: 3.25rem;
+  width: 3.375rem;
 }
 
 .sec04-step-label {
   font-size: 0.5625rem;
+  letter-spacing: 0.08em;
   margin-bottom: 0.25rem;
 }
 
 .sec04-step-num {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
@@ -891,20 +895,21 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   font-family: var(--font_heading);
   font-size: 1rem;
   font-weight: 700;
-  margin-bottom: 0.125rem;
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
 }
 
 .sec04-txt {
   color: var(--color_text_sub);
   font-size: 0.875rem;
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
 @media (min-width: 768px) {
   .sec04-inner {
-    align-items: flex-start;
+    align-items: stretch;
     display: grid;
-    gap: 2.75rem;
+    gap: 2.5rem;
     grid-template-columns: 44% 1fr;
   }
   .sec04-img {
@@ -912,9 +917,28 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   }
   .sec04-img img {
     aspect-ratio: 458 / 420;
+    height: 100%;
   }
   .sec04-list {
-    gap: 1.5rem;
+    gap: 0.75rem;
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .sec04-item {
+    gap: 1.25rem;
+    padding: 0.875rem 1.5rem;
+  }
+  .sec04-step {
+    height: 3.75rem;
+    width: 3.75rem;
+  }
+  .sec04-step-num {
+    font-size: 1.25rem;
+  }
+  .sec04-ttl {
+    font-size: 1.125rem;
+  }
+  .sec04-txt {
+    font-size: 0.9375rem;
   }
 }
 /*===== sec05 スタッフ紹介 =====*/

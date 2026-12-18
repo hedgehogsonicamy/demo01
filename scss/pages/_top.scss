@@ -317,7 +317,7 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
 
 /*===== sec04 施術の流れ =====*/
 .sec04-img {
-  margin-bottom: rem(28);
+  margin-bottom: rem(24);
 
   & img {
     aspect-ratio: 335 / 230;
@@ -327,15 +327,19 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   }
 }
 
+// 各ステップは白いカード
 .sec04-list {
   display: grid;
-  gap: rem(24);
+  gap: rem(12);
 }
 
 .sec04-item {
-  align-items: flex-start;
+  align-items: center;
+  background: var(--color_white);
+  border-radius: rem(8);
   display: flex;
   gap: rem(16);
+  padding: rem(16) rem(18);
 }
 
 .sec04-step {
@@ -346,20 +350,21 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  height: rem(52);
+  height: rem(54);
   justify-content: center;
   letter-spacing: 0;
   line-height: 1;
-  width: rem(52);
+  width: rem(54);
 }
 
 .sec04-step-label {
   font-size: rem(9);
+  letter-spacing: .08em;
   margin-bottom: rem(4);
 }
 
 .sec04-step-num {
-  font-size: rem(16);
+  font-size: rem(18);
   font-weight: 700;
 }
 
@@ -368,20 +373,23 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
   font-family: var(--font_heading);
   font-size: rem(16);
   font-weight: 700;
-  margin-bottom: rem(2);
+  line-height: 1.5;
+  margin-bottom: rem(4);
 }
 
 .sec04-txt {
   color: var(--color_text_sub);
   font-size: rem(14);
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
 @media (min-width: $pc) {
+  // 写真と一覧を同じ高さにそろえる（行の高さは写真の比率 458:420 が基準。
+  // 一覧の文字量が多く写真より高くなる幅では、写真を一覧に合わせて伸ばす）
   .sec04-inner {
-    align-items: flex-start;
+    align-items: stretch;
     display: grid;
-    gap: rem(44);
+    gap: rem(40);
     grid-template-columns: 44% 1fr;
   }
 
@@ -390,11 +398,36 @@ SP基準で記述し、各セクション末尾に @media (min-width: $pc) でPC
 
     & img {
       aspect-ratio: 458 / 420;
+      height: 100%;
     }
   }
 
+  // 4ステップを均等な高さで縦いっぱいに並べる
   .sec04-list {
-    gap: rem(24);
+    gap: rem(12);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  .sec04-item {
+    gap: rem(20);
+    padding: rem(14) rem(24);
+  }
+
+  .sec04-step {
+    height: rem(60);
+    width: rem(60);
+  }
+
+  .sec04-step-num {
+    font-size: rem(20);
+  }
+
+  .sec04-ttl {
+    font-size: rem(18);
+  }
+
+  .sec04-txt {
+    font-size: rem(15);
   }
 }
 
